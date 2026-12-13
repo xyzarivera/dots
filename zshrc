@@ -22,3 +22,10 @@ export SDKMAN_DIR="$HOME/.sdkman"
 
 export GRADLE_HOME="$HOME/.sdkman/candidates/gradle/current"
 
+# aliases
+
+# Refresh Homebrew, upgrade packages, clean old files, and list remaining updates.
+alias brewup="brew update && brew upgrade && brew cleanup && brew outdated"
+
+alias there-is-nothing-in-opencode="opencode session list --format json | jq -r '.[].id' | xargs -n1 opencode session delete
+"
