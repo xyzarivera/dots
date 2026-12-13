@@ -35,14 +35,17 @@
         "apiKey": "{env:LITELLM_API_KEY}"
       },
       "models": {
+        "gpt-6.2-sol": {
+          "name": "GPT 6.2 Sol"
+        },
         "gpt-6.1-sol": {
           "name": "GPT 6.1 Sol"
         },
         "gpt-6.1-terra": {
           "name": "GPT 6.1 Terra"
         },
-        "gpt-6.1-luna": {
-          "name": "GPT 6.1 Luna"
+        "gpt-6-luna": {
+          "name": "GPT 6 Luna"
         }
       }
     }
@@ -51,6 +54,7 @@
   "small_model": "openai-litellm/gpt-6.1-terra",
   "mcp": {
     "alfredo-mcp": {
+      "enabled": true,
       "type": "remote",
       "url": "{env:KTL_MCP_URL}/alfredo"
     },
@@ -58,22 +62,8 @@
       "enabled": true,
       "type": "remote",
       "url": "{env:KTL_MCP_URL}/asana",
-      "disabledTools": [
-        "create_project_preview",
-        "create_project_preview_v2",
-        "create_project_confirm",
-        "create_project_confirm_populate",
-        "save_project_changes_confirm",
-        "create_task_preview",
-        "create_task_preview_v2",
-        "create_task_preview_v3",
-        "log_widget_event",
-        "delete_task",
-        "create_project",
-        "create_project_status_update"
-      ]
     },
-    "kraken-flex-notion": {
+    "kraken-notion": {
       "enabled": true,
       "type": "remote",
       "url": "{env:KTL_MCP_URL}/notion",
@@ -83,10 +73,10 @@
       "type": "remote",
       "url": "{env:KTL_MCP_URL}/slack",
     },
-    "kraken-tech-notion": {
-      "enabled": false,
+    "google": {
+      "enabled": true,
       "type": "remote",
-      "url": "{env:KTL_MCP_URL}/notion",
+      "url": "{env:KTL_MCP_URL}/google",
     },
   },
   "permissions": [
@@ -103,6 +93,11 @@
     {
       "action": "shell",
       "resource": "ls *",
+      "effect": "allow",
+    },
+    {
+      "action": "shell",
+      "resource": "pbcopy",
       "effect": "allow",
     },
   ],
