@@ -1,7 +1,6 @@
 {
   "$schema": "https://opencode.ai/v2/cli.json",
   "theme": {
-    "name": "tokyonight",
-    "mode": "dark"
+    "name": "tokyonight"
   }
 }
